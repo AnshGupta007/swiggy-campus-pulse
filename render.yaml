@@ -13,7 +13,7 @@ services:
     plan: free
     region: singapore
     healthCheckPath: /health
-    buildCommand: npm ci && npm run build --workspace=@campus-pulse/contracts && npm run build --workspace=@campus-pulse/wave-engine
+    buildCommand: npm install && npm run build --workspace=@campus-pulse/contracts && npm run build --workspace=@campus-pulse/wave-engine
     startCommand: npm run start --workspace=@campus-pulse/wave-engine
     envVars:
       - key: NODE_VERSION
@@ -36,7 +36,7 @@ services:
     plan: free
     region: singapore
     healthCheckPath: /health
-    buildCommand: npm ci && npm run build --workspace=@campus-pulse/contracts && npm run build --workspace=@campus-pulse/mcp-orch
+    buildCommand: npm install && npm run build --workspace=@campus-pulse/contracts && npm run build --workspace=@campus-pulse/mcp-orch
     startCommand: npm run start --workspace=@campus-pulse/mcp-orch
     envVars:
       - key: NODE_VERSION
@@ -58,7 +58,7 @@ services:
     plan: free
     region: singapore
     healthCheckPath: /health
-    buildCommand: npm ci && npm run build --workspace=@campus-pulse/contracts && npm run build --workspace=@campus-pulse/analytics
+    buildCommand: npm install && npm run build --workspace=@campus-pulse/contracts && npm run build --workspace=@campus-pulse/analytics
     startCommand: npm run start --workspace=@campus-pulse/analytics
     envVars:
       - key: NODE_VERSION
@@ -85,7 +85,7 @@ services:
     plan: free
     region: singapore
     rootDir: apps/student-web
-    buildCommand: npm ci && npm run build
+    buildCommand: npm install && npm run build
     startCommand: npx next start -p $PORT -H 0.0.0.0
     envVars:
       - key: NODE_VERSION
@@ -112,7 +112,7 @@ services:
     plan: free
     region: singapore
     rootDir: apps/ops-web
-    buildCommand: npm ci --prefix ../.. && npm run build --workspace=@campus-pulse/contracts && npm run build --prefix .
+    buildCommand: npm install --prefix ../.. && npm run build --workspace=@campus-pulse/contracts && npm run build --prefix .
     startCommand: npx next start -p $PORT -H 0.0.0.0
     envVars:
       - key: NODE_VERSION
