@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+dist/
+dist-test/
+*.tsbuildinfo
+data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.local
+coverage/
+*.log
+.DS_Store

@@ -1,0 +1,21 @@
+{
+  "name": "swiggy-campus-pulse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Swiggy Campus Pulse (Food for Thought 2.0) — Modular campus wave logistics, thermal racks, mess-skip ledger, and MCP orchestration monorepo.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@campus-pulse/contracts && npm run build --workspace=@campus-pulse/wave-engine",
+    "typecheck": "npm run typecheck --workspace=@campus-pulse/contracts && npm run typecheck --workspace=@campus-pulse/wave-engine",
+    "test": "npm run test --workspace=@campus-pulse/contracts && npm run test --workspace=@campus-pulse/wave-engine",
+    "dev:wave-engine": "npm run build --workspace=@campus-pulse/contracts && npm run dev --workspace=@campus-pulse/wave-engine",
+    "start:wave-engine": "npm run start --workspace=@campus-pulse/wave-engine"
+  }
+}

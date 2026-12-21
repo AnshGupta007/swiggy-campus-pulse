@@ -1,0 +1,27 @@
+{
+  "name": "@campus-pulse/wave-engine",
+  "version": "0.1.0",
+  "description": "Phase 1 service (Port 4001): Wave Countdown & Batching Engine, Passive QR Thermal Rack Allocator, and Mess-Skip Credit Booster Ledger.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:test": "tsc -p tsconfig.test.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "dev": "tsc -p tsconfig.json && node --watch dist/index.js",
+    "start": "node dist/index.js",
+    "test": "npm run build && npm run build:test && node --test dist-test/test/*.test.js"
+  },
+  "dependencies": {
+    "@campus-pulse/contracts": "*",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.13.4",
+    "typescript": "^5.7.3"
+  }
+}

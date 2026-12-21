@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --brand-orange: #fc8019;
+  --brand-orange-ink: #c25500;
+  --brand-orange-soft: #fff2e6;
+  --ink-charcoal: #1c1c24;
+  --ink-secondary: #4a4a58;
+  --canvas: #f6f6f9;
+  --surface: #ffffff;
+  --line: #e4e4ec;
+  --status-green: #0f7b4f;
+  --status-amber: #a65100;
+  --target-size: 40px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+html {
+  background-color: var(--canvas);
+  color: var(--ink-charcoal);
+  scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink-charcoal);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+a,
+code {
+  overflow-wrap: anywhere;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible accessible focus rings (3:1+ contrast) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--brand-orange-ink);
+  outline-offset: 2px;
+}
+
+.on-dark :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+/* Native dialog backdrop styling */
+dialog.pulse-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(100vw - 1.5rem, 32rem);
+  width: 100%;
+  max-height: calc(100dvh - 2rem);
+  color: var(--ink-charcoal);
+}
+
+dialog.pulse-dialog::backdrop {
+  background: rgba(28, 28, 36, 0.56);
+  backdrop-filter: blur(2px);
+}
+
+dialog.pulse-sheet {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  margin: auto 0 0 0;
+  max-width: 100vw;
+  width: 100%;
+  max-height: 90dvh;
+  color: var(--ink-charcoal);
+}
+
+@media (min-width: 768px) {
+  dialog.pulse-sheet {
+    margin: auto auto auto auto;
+    max-width: 30rem;
+    max-height: calc(100dvh - 3rem);
+  }
+}
+
+dialog.pulse-sheet::backdrop {
+  background: rgba(28, 28, 36, 0.56);
+  backdrop-filter: blur(2px);
+}
+
+/* Boarding-pass perforated edge separator */
+.ticket-divider {
+  position: relative;
+  border-top: 2px dashed rgba(255, 255, 255, 0.22);
+}
+
+.ticket-divider::before,
+.ticket-divider::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: var(--canvas);
+}
+
+.ticket-divider::before {
+  left: -30px;
+}
+
+.ticket-divider::after {
+  right: -30px;
+}
+
+/* Safe-area bottom navigation clearance */
+.safe-bottom-bar {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
+}
+
+.main-bottom-clearance {
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  .main-bottom-clearance {
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Forced colors (Windows High Contrast) safeguards */
+@media (forced-colors: active) {
+  .ticket-divider::before,
+  .ticket-divider::after {
+    display: none;
+  }
+  nav a[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

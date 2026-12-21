@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --brand-orange: #fc8019;
+  --brand-orange-ink: #c25500;
+  --brand-orange-soft: #fff2e6;
+  --brand-charcoal: #1c1c24;
+  --brand-charcoal-soft: #2a2a35;
+  --ink-secondary: #4a4a58;
+  --canvas: #f6f6f9;
+  --surface: #ffffff;
+  --line: #e4e4ec;
+  --status-green: #0f7b4f;
+  --status-green-soft: #e9f7f0;
+  --status-amber: #a65100;
+  --status-amber-soft: #fff3e0;
+  --status-red: #b42318;
+  --status-red-soft: #feeceb;
+  --target-size: 40px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+html {
+  background-color: var(--canvas);
+  color: var(--brand-charcoal);
+  scroll-padding-top: 5rem;
+  scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--brand-charcoal);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+a,
+code {
+  overflow-wrap: anywhere;
+}
+
+.font-mono,
+code,
+pre,
+kbd {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible accessible focus rings (3:1+ contrast) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--brand-orange-ink);
+  outline-offset: 2px;
+}
+
+.on-dark :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+/* Mobile bottom bar safe-area clearance */
+.safe-bottom-bar {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
+}
+
+.ops-main-clearance {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  .ops-main-clearance {
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Forced colors (Windows High Contrast) safeguards */
+@media (forced-colors: active) {
+  nav a[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

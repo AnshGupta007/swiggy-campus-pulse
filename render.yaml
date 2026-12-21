@@ -1,0 +1,133 @@
+# Swiggy Campus Pulse — Render Blueprint (All 5 Services)
+# Docs: https://render.com/docs/blueprint-spec
+# Note: Free web services do not support persistent disks; wave-engine runs with
+# WAVE_ENGINE_STORE=memory + WAVE_ENGINE_SEED_DEMO=true out of the box.
+# To enable SQLite persistence on a paid Starter plan, attach a disk mounted at
+# /data and set WAVE_ENGINE_STORE=sqlite and WAVE_ENGINE_DB_PATH=/data/wave-engine.sqlite.
+
+services:
+  # Phase 1: Wave Engine, Thermal Rack Allocator & Mess-Skip Ledger (Port 4001)
+  - type: web
+    name: campus-pulse-wave-engine
+    runtime: node
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    buildCommand: npm ci && npm run build --workspace=@campus-pulse/contracts && npm run build --workspace=@campus-pulse/wave-engine
+    startCommand: npm run start --workspace=@campus-pulse/wave-engine
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: SWIGGY_MCP_MODE
+        value: mock
+      - key: WAVE_ENGINE_STORE
+        value: memory
+      - key: WAVE_ENGINE_SEED_DEMO
+        value: "true"
+      - key: WAVE_ENGINE_SEAL_SECRET
+        generateValue: true
+      - key: WAVE_ENGINE_CORS_ORIGINS
+        value: "*"
+
+  # Phase 2: 4-Server Swiggy MCP Orchestrator & Squad Split Middleware (Port 4002)
+  - type: web
+    name: campus-pulse-mcp-orch
+    runtime: node
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    buildCommand: npm ci && npm run build --workspace=@campus-pulse/contracts && npm run build --workspace=@campus-pulse/mcp-orch
+    startCommand: npm run start --workspace=@campus-pulse/mcp-orch
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: SWIGGY_MCP_MODE
+        value: mock
+      - key: WAVE_ENGINE_URL
+        fromService:
+          type: web
+          name: campus-pulse-wave-engine
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: CORS_ORIGIN
+        value: "*"
+
+  # Phase 5: CFO Telemetry, 20-Site CRT Tracker & Analytics UI (Port 4003)
+  - type: web
+    name: campus-pulse-analytics
+    runtime: node
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    buildCommand: npm ci && npm run build --workspace=@campus-pulse/contracts && npm run build --workspace=@campus-pulse/analytics
+    startCommand: npm run start --workspace=@campus-pulse/analytics
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: SWIGGY_MCP_MODE
+        value: mock
+      - key: WAVE_ENGINE_URL
+        fromService:
+          type: web
+          name: campus-pulse-wave-engine
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: MCP_ORCH_URL
+        fromService:
+          type: web
+          name: campus-pulse-mcp-orch
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: CORS_ORIGIN
+        value: "*"
+
+  # Phase 3: Student & Squad Web App (Next.js 15 App Router)
+  - type: web
+    name: campus-pulse-student-web
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: apps/student-web
+    buildCommand: npm ci && npm run build
+    startCommand: npx next start -p $PORT -H 0.0.0.0
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: SWIGGY_MCP_MODE
+        value: mock
+      - key: NEXT_PUBLIC_SWIGGY_MCP_MODE
+        value: mock
+      - key: WAVE_ENGINE_URL
+        fromService:
+          type: web
+          name: campus-pulse-wave-engine
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: MCP_ORCH_URL
+        fromService:
+          type: web
+          name: campus-pulse-mcp-orch
+          envVarKey: RENDER_EXTERNAL_URL
+
+  # Phase 4: Partner Kitchen, Rider & Admin Ops Console (Next.js 15 App Router)
+  - type: web
+    name: campus-pulse-ops-web
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: apps/ops-web
+    buildCommand: npm ci --prefix ../.. && npm run build --workspace=@campus-pulse/contracts && npm run build --prefix .
+    startCommand: npx next start -p $PORT -H 0.0.0.0
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: SWIGGY_MCP_MODE
+        value: mock
+      - key: NEXT_PUBLIC_SWIGGY_MCP_MODE
+        value: mock
+      - key: WAVE_ENGINE_URL
+        fromService:
+          type: web
+          name: campus-pulse-wave-engine
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: MCP_ORCH_URL
+        fromService:
+          type: web
+          name: campus-pulse-mcp-orch
+          envVarKey: RENDER_EXTERNAL_URL

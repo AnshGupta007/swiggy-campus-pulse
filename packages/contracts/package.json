@@ -1,0 +1,27 @@
+{
+  "name": "@campus-pulse/contracts",
+  "version": "0.1.0",
+  "description": "Shared TypeScript types, Zod schemas, pricing rules, OpenAPI 3.1 contract, and deterministic mock fixtures for Swiggy Campus Pulse.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node dist/scripts/emit-openapi.js",
+    "build:test": "tsc -p tsconfig.test.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "npm run build && npm run build:test && node --test dist-test/test/*.test.js"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "typescript": "^5.7.3"
+  }
+}

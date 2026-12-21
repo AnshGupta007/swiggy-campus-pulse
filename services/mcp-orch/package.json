@@ -1,0 +1,25 @@
+{
+  "name": "@campus-pulse/mcp-orch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Phase 2 service (Port 4002): 4-Server Swiggy MCP Orchestrator, Agentic Squad Copilot, Cart Sync Lock, and UPI Split Settlement Middleware.",
+  "type": "module",
+  "main": "./dist/server.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:test": "tsc -p tsconfig.test.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "start": "node dist/server.js",
+    "dev": "tsc -p tsconfig.json && node --watch dist/server.js",
+    "test": "npm run build && npm run build:test && node --test dist-test/test/*.test.js",
+    "clean": "rm -rf dist dist-test"
+  },
+  "dependencies": {
+    "@campus-pulse/contracts": "*",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "typescript": "^5.7.3"
+  }
+}
